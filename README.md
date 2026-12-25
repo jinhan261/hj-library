@@ -87,12 +87,12 @@
       <td align="right">约&nbsp;21.3&nbsp;万字</td>
     </tr>
     <tr>
-      <td><strong><a href="https://jinhan261.github.io/CommercialSpaceIndustryReport/">商业航天产业链通识手册</a></strong></td>
+      <td><strong><a href="https://jinhan261.github.io/CommercialSpaceIndustryReport/">商业航天通识手册 · 从地面到轨道（产业与系统篇）</a></strong></td>
       <td>从任务、轨道和系统工程，到产业经济与商业模式。</td>
       <td align="right">约&nbsp;14.9&nbsp;万字</td>
     </tr>
     <tr>
-      <td><strong><a href="https://jinhan261.github.io/CommercialSpaceflightReport/">商业航天产业链通识手册</a></strong></td>
+      <td><strong><a href="https://jinhan261.github.io/CommercialSpaceflightReport/">商业航天通识手册 · 从火箭方程到巨型星座（技术篇）</a></strong></td>
       <td>从火箭方程、发动机和回收技术，到低轨巨型星座。</td>
       <td align="right">约&nbsp;23.4&nbsp;万字</td>
     </tr>

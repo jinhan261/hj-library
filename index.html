@@ -2,21 +2,40 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <!--hj:theme--><script>(function(){var t;try{t=localStorage.getItem('hj-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script><!--/hj:theme-->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="HJ Library：HANJIN 的深度知识百科，收录产品、人文、科技、投资与育儿中文长文。">
-  <link rel="icon" type="image/png" href="logo.png">
+  <!--hj:meta-->
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://jinhan261.github.io/hj-library/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HJ Library">
+  <meta property="og:title" content="HJ Library · 深度知识百科">
+  <meta property="og:description" content="HANJIN 的深度知识百科，收录产品、人文、科技、投资与育儿中文长文。">
+  <meta property="og:url" content="https://jinhan261.github.io/hj-library/">
+  <meta property="og:image" content="https://jinhan261.github.io/hj-library/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="logo-128.png">
+  <link rel="apple-touch-icon" href="logo-180.png">
+  <!--/hj:meta-->
   <title>HJ Library · 深度知识百科</title>
   <style>
     :root {
       --canvas: #ffffff;
       --ink: #37352f;
-      --muted: #787774;
-      --quiet: #9b9a97;
+      --muted: #6b6a66;
+      --quiet: #73726e;
       --line: #e9e9e7;
       --hover: #f7f6f3;
       --soft: #fbfbfa;
       --accent: #2f6f62;
       --focus: #2383e2;
+      --arrow: #b4b4b0;
+      --on-ink: #ffffff;
+      --mark-line: #eee9df;
+      --mark-bg: #fdfaf4;
       --sidebar: 224px;
       --content: 820px;
     }
@@ -49,7 +68,7 @@
       left: 10px;
       padding: 7px 11px;
       border-radius: 5px;
-      color: #fff;
+      color: var(--on-ink);
       background: var(--ink);
       font-size: 13px;
       text-decoration: none;
@@ -88,9 +107,9 @@
       width: 44px;
       height: 44px;
       overflow: hidden;
-      border: 1px solid #eee9df;
+      border: 1px solid var(--mark-line);
       border-radius: 9px;
-      background: #fdfaf4;
+      background: var(--mark-bg);
     }
 
     .brand-mark img {
@@ -98,7 +117,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform: scale(1.42);
     }
 
     .brand-name {
@@ -112,7 +130,7 @@
       display: block;
       margin-top: 1px;
       color: var(--quiet);
-      font-size: 11px;
+      font-size: 12px;
       letter-spacing: 0.02em;
     }
 
@@ -162,13 +180,13 @@
       background: var(--hover);
     }
 
-    .side-nav a[aria-current="true"] {
+    .side-nav a[aria-current="location"] {
       color: var(--ink);
       background: var(--hover);
       font-weight: 600;
     }
 
-    .side-nav a[aria-current="true"]::before {
+    .side-nav a[aria-current="location"]::before {
       opacity: 1;
       transform: scaleY(1);
     }
@@ -182,7 +200,7 @@
 
     .nav-count {
       color: var(--quiet);
-      font-size: 11px;
+      font-size: 12px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -191,7 +209,7 @@
       padding: 13px 10px 0;
       border-top: 1px solid var(--line);
       color: var(--quiet);
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.7;
     }
 
@@ -287,7 +305,12 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .articles { border-top: 1px solid var(--line); }
+    .articles {
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+    }
 
     .article {
       display: grid;
@@ -300,13 +323,7 @@
       border-radius: 5px;
       text-decoration: none;
       outline: none;
-      transition: background-color 130ms ease, padding 130ms ease;
-    }
-
-    .article:hover {
-      padding-right: 14px;
-      padding-left: 14px;
-      background: var(--hover);
+      transition: background-color 130ms ease;
     }
 
     .article:focus-visible,
@@ -329,9 +346,11 @@
     }
 
     .article-title {
+      margin: 0;
       color: var(--ink);
       font-size: 15px;
       font-weight: 610;
+      line-height: inherit;
     }
 
     .word-count {
@@ -340,13 +359,14 @@
       border-radius: 5px;
       color: var(--quiet);
       background: var(--canvas);
-      font-size: 10px;
+      font-size: 12px;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
     .article-desc {
       display: block;
+      margin: 0;
       overflow: hidden;
       color: var(--muted);
       font-size: 13px;
@@ -355,15 +375,19 @@
     }
 
     .arrow {
-      color: #b4b4b0;
+      color: var(--arrow);
       font-size: 17px;
       transform: translateX(-2px);
       transition: color 130ms ease, transform 130ms ease;
     }
 
-    .article:hover .arrow {
-      color: var(--ink);
-      transform: translateX(2px);
+    @media (hover: hover) {
+      .article:hover { background: var(--hover); }
+
+      .article:hover .arrow {
+        color: var(--ink);
+        transform: translateX(2px);
+      }
     }
 
     footer {
@@ -389,21 +413,39 @@
         padding-top: 28px;
       }
 
+      /* 品牌行滚走后，分类条吸顶：44px 品牌行 + 14px 间距，留 6px 顶部空隙 */
       .sidebar {
-        position: static;
-        padding-bottom: 24px;
+        position: sticky;
+        top: -52px;
+        z-index: 5;
+        padding-bottom: 10px;
         border-bottom: 1px solid var(--line);
+        background: var(--canvas);
       }
 
-      .nav-label { margin: 20px 0 7px; }
+      .brand-row { height: 44px; }
+      .nav-label { display: none; }
 
       .side-nav {
         display: flex;
         gap: 5px;
         overflow-x: auto;
-        padding: 1px 1px 6px;
+        margin-top: 14px;
+        padding: 1px 1px 2px;
         scrollbar-width: none;
       }
+
+      .side-nav.is-scrollable {
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+        mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+      }
+
+      .side-nav.is-scrollable.is-end {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      .collection { scroll-margin-top: 66px; }
 
       .side-nav::-webkit-scrollbar { display: none; }
 
@@ -418,7 +460,7 @@
       }
 
       .side-nav a::before { display: none; }
-      .side-nav a[aria-current="true"] { background: var(--hover); }
+      .side-nav a[aria-current="location"] { background: var(--hover); }
       .nav-icon { width: auto; }
       .sidebar-foot { display: none; }
       .hero { padding-top: 34px; }
@@ -442,8 +484,96 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .theme-toggle { transition: none; }
       html { scroll-behavior: auto; }
       .article, .arrow, .side-nav a, .side-nav a::before { transition: none; }
+    }
+  </style>
+  <style id="hj-patch">
+    :root { color-scheme: light; }
+
+    :root[data-theme="dark"] {
+      --canvas: #191919;
+      --ink: #e6e4df;
+      --muted: #a3a19c;
+      --quiet: #8f8d88;
+      --line: #2f2f2f;
+      --hover: #2a2a2a;
+      --soft: #202020;
+      --accent: #6fb5a5;
+      --focus: #6aaef0;
+      --arrow: #6b6a66;
+      --on-ink: #191919;
+      --mark-line: #3a3833;
+      color-scheme: dark;
+    }
+
+    /* 无 JS 时跟随系统 */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+      --canvas: #191919;
+      --ink: #e6e4df;
+      --muted: #a3a19c;
+      --quiet: #8f8d88;
+      --line: #2f2f2f;
+      --hover: #2a2a2a;
+      --soft: #202020;
+      --accent: #6fb5a5;
+      --focus: #6aaef0;
+      --arrow: #6b6a66;
+      --on-ink: #191919;
+      --mark-line: #3a3833;
+      color-scheme: dark;
+      }
+    }
+
+    body { text-autospace: normal; }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .theme-toggle {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--muted);
+      background: var(--canvas);
+      font: 15px/1 ui-sans-serif, system-ui, sans-serif;
+      cursor: pointer;
+      transition: color 120ms ease, background-color 120ms ease;
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* 桌面：按钮放到「目录」标签一行的右端，不挤占品牌副标题 */
+    @media (min-width: 901px) {
+      .theme-toggle {
+        position: absolute;
+        top: 69px;
+        right: 0;
+        width: 28px;
+        height: 28px;
+        font-size: 13px;
+      }
+    }
+
+    @media (hover: hover) {
+      .theme-toggle:hover { color: var(--ink); background: var(--hover); }
+    }
+
+    @media print {
+      .theme-toggle, .side-nav, .nav-label, .skip-link { display: none; }
+      .sidebar { position: static; }
     }
   </style>
 </head>
@@ -452,22 +582,24 @@
 
   <div class="shell">
     <aside class="sidebar" aria-label="站点目录">
-      <a class="brand" href="#top" aria-label="HJ Library 首页">
-        <span class="brand-mark" aria-hidden="true">
-          <img src="logo.png" alt="">
-        </span>
-        <span>
-          <span class="brand-name">HJ Library</span>
-          <span class="brand-subtitle">HANJIN 的深度知识百科</span>
-        </span>
-      </a>
+      <div class="brand-row">
+        <a class="brand" href="#top" aria-label="HJ Library 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="logo-128.png" alt="" width="44" height="44" decoding="async">
+          </span>
+          <span>
+            <span class="brand-name">HJ Library</span>
+            <span class="brand-subtitle">HANJIN 的深度知识百科</span>
+          </span>
+        </a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式" aria-pressed="false" hidden>◐</button>
+      </div>
 
       <p class="nav-label">目录</p>
       <nav class="side-nav" aria-label="文章分类">
-        <a href="#top" aria-current="true" data-section="top">
+        <a href="#top" aria-current="location" data-section="top">
           <span class="nav-icon" aria-hidden="true">⌂</span>
-          <span>全部文章</span>
-          <span class="nav-count">16</span>
+          <span>总览</span>
         </a>
         <a href="#products" data-section="products">
           <span class="nav-icon" aria-hidden="true">🧩</span>
@@ -497,7 +629,6 @@
       </nav>
 
       <div class="sidebar-foot">
-        <div>16 篇 · 约 198 万字</div>
         <div>更新于 2026 年 8 月</div>
       </div>
     </aside>
@@ -508,221 +639,221 @@
         <h1>深度知识百科</h1>
         <p class="intro">把复杂主题整理成可以从头读懂的中文长文。按分类选择一篇，直接进入在线阅读页面。</p>
         <div class="meta">
-          <span class="status">16 篇已上线</span>
-          <span>5 个分类</span>
-          <span>约 198 万字</span>
+          <span class="status"><span><span data-hj-total="articles">16</span> 篇已上线</span></span>
+          <span><span data-hj-total="sections">5</span> 个分类</span>
+          <span>约 <span data-hj-total="words">198</span> 万字</span>
           <span>更新于 2026 年 8 月</span>
         </div>
       </header>
 
-      <section class="collection" id="products">
+      <section class="collection" id="products" aria-labelledby="h-products">
         <div class="collection-head">
           <span class="collection-icon" aria-hidden="true">🧩</span>
-          <h2>产品</h2>
+          <h2 id="h-products">产品</h2>
           <span class="count">3 篇</span>
         </div>
-        <div class="articles">
-          <a class="article" href="https://jinhan261.github.io/ProductCraftReport/">
-            <span class="article-main">
-              <span class="article-title-row">
-                <span class="article-title">用 AI 做出专业级互联网产品</span>
+        <ul class="articles" role="list">
+          <li><a class="article" data-words="174000" href="https://jinhan261.github.io/ProductCraftReport/">
+            <div class="article-main">
+              <div class="article-title-row">
+                <h3 class="article-title">用 AI 做出专业级互联网产品</h3>
                 <span class="word-count">约 17.4 万字</span>
-              </span>
-              <span class="article-desc">从产品判断、视觉审美和交互体验，到让 AI 准确执行。</span>
-            </span>
+              </div>
+              <p class="article-desc">从产品判断、视觉审美和交互体验，到让 AI 准确执行。</p>
+            </div>
             <span class="arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="article" href="https://jinhan261.github.io/SmartHardwareReport/">
-            <span class="article-main">
-              <span class="article-title-row">
-                <span class="article-title">智能硬件从 0 到 1 手把手实战教程</span>
+          </a></li>
+          <li><a class="article" data-words="170000" href="https://jinhan261.github.io/SmartHardwareReport/">
+            <div class="article-main">
+              <div class="article-title-row">
+                <h3 class="article-title">智能硬件从 0 到 1 手把手实战教程</h3>
                 <span class="word-count">约 17 万字</span>
-              </span>
-              <span class="article-desc">从电路、主控和传感器，到机器人与遥控小车实战。</span>
-            </span>
+              </div>
+              <p class="article-desc">从电路、主控和传感器，到机器人与遥控小车实战。</p>
+            </div>
             <span class="arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="article" href="https://jinhan261.github.io/XAlgorithmReport/">
-            <span class="article-main">
-              <span class="article-title-row">
-                <span class="article-title">你刷到的每条推文，是怎么被选出来的？</span>
+          </a></li>
+          <li><a class="article" data-words="12000" href="https://jinhan261.github.io/XAlgorithmReport/">
+            <div class="article-main">
+              <div class="article-title-row">
+                <h3 class="article-title">你刷到的每条推文，是怎么被选出来的？</h3>
                 <span class="word-count">约 1.2 万字</span>
-              </span>
-              <span class="article-desc">一条推文如何经历召回、排序、过滤和时间线混排。</span>
-            </span>
+              </div>
+              <p class="article-desc">一条推文如何经历召回、排序、过滤和时间线混排。</p>
+            </div>
             <span class="arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
+          </a></li>
+        </ul>
       </section>
 
-      <section class="collection" id="humanities">
+      <section class="collection" id="humanities" aria-labelledby="h-humanities">
         <div class="collection-head">
           <span class="collection-icon" aria-hidden="true">🏛️</span>
-          <h2>人文</h2>
+          <h2 id="h-humanities">人文</h2>
           <span class="count">4 篇</span>
         </div>
-        <div class="articles">
-          <a class="article" href="https://jinhan261.github.io/EnglishLinguisticsReport/">
-            <span class="article-main">
-              <span class="article-title-row">
-                <span class="article-title">英语是怎么来的</span>
+        <ul class="articles" role="list">
+          <li><a class="article" data-words="193000" href="https://jinhan261.github.io/EnglishLinguisticsReport/">
+            <div class="article-main">
+              <div class="article-title-row">
+                <h3 class="article-title">英语是怎么来的</h3>
                 <span class="word-count">约 19.3 万字</span>
-              </span>
-              <span class="article-desc">从印欧语和古英语，一路读到现代世界英语。</span>
-            </span>
+              </div>
+              <p class="article-desc">从印欧语和古英语，一路读到现代世界英语。</p>
+            </div>
             <span class="arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="article" href="https://jinhan261.github.io/WorldChinaHistoryReport/">
-            <span class="article-main">
-              <span class="article-title-row">
-                <span class="article-title">文明的并行</span>
+          </a></li>
+          <li><a class="article" data-words="87000" href="https://jinhan261.github.io/WorldChinaHistoryReport/">
+            <div class="article-main">
+              <div class="article-title-row">
+                <h3 class="article-title">文明的并行</h3>
                 <span class="word-count">约 8.7 万字</span>
-              </span>
-              <span class="article-desc">把中国史放回世界坐标系，展开三千年同期对照。</span>
-            </span>
+              </div>
+              <p class="article-desc">把中国史放回世界坐标系，展开三千年同期对照。</p>
+            </div>
             <span class="arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="article" href="https://jinhan261.github.io/EnglishForRoboticsSEAReport/">
-            <span class="article-main">
-              <span class="article-title-row">
-                <span class="article-title">从能说，到能把工作推进</span>
+          </a></li>
+          <li><a class="article" data-words="34000" href="https://jinhan261.github.io/EnglishForRoboticsSEAReport/">
+            <div class="article-main">
+              <div class="article-title-row">
+                <h3 class="article-title">从能说，到能把工作推进</h3>
                 <span class="word-count">约 3.4 万字</span>
-              </span>
-              <span class="article-desc">如何在机器人工作场景中提升多口音听力、清晰口语、技术表达与跨文化协作。</span>
-            </span>
+              </div>
+              <p class="article-desc">如何在机器人工作场景中提升多口音听力、清晰口语、技术表达与跨文化协作。</p>
+            </div>
             <span class="arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="article" href="https://jinhan261.github.io/MalaysiaSingaporeHistoryReport/">
-            <span class="article-main">
-              <span class="article-title-row">
-                <span class="article-title">海峡如何成为两个国家</span>
+          </a></li>
+          <li><a class="article" data-words="95000" href="https://jinhan261.github.io/MalaysiaSingaporeHistoryReport/">
+            <div class="article-main">
+              <div class="article-title-row">
+                <h3 class="article-title">海峡如何成为两个国家</h3>
                 <span class="word-count">约 9.5 万字</span>
-              </span>
-              <span class="article-desc">从海上世界、殖民重组和分家，读到两国制度、社会与长住生活地图。</span>
-            </span>
+              </div>
+              <p class="article-desc">从海上世界、殖民重组和分家，读到两国制度、社会与长住生活地图。</p>
+            </div>
             <span class="arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
+          </a></li>
+        </ul>
       </section>
 
-      <section class="collection" id="technology">
+      <section class="collection" id="technology" aria-labelledby="h-technology">
         <div class="collection-head">
           <span class="collection-icon" aria-hidden="true">⚙️</span>
-          <h2>科技</h2>
+          <h2 id="h-technology">科技</h2>
           <span class="count">4 篇</span>
         </div>
-        <div class="articles">
-          <a class="article" href="https://jinhan261.github.io/AIIndustryAtlas/">
-            <span class="article-main">
-              <span class="article-title-row">
-                <span class="article-title">AI 产业链通识手册</span>
+        <ul class="articles" role="list">
+          <li><a class="article" data-words="213000" href="https://jinhan261.github.io/AIIndustryAtlas/">
+            <div class="article-main">
+              <div class="article-title-row">
+                <h3 class="article-title">AI 产业链通识手册</h3>
                 <span class="word-count">约 21.3 万字</span>
-              </span>
-              <span class="article-desc">从芯片、互联和数据中心，读到模型、终端与机器人。</span>
-            </span>
+              </div>
+              <p class="article-desc">从芯片、互联和数据中心，读到模型、终端与机器人。</p>
+            </div>
             <span class="arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="article" href="https://jinhan261.github.io/CommercialSpaceIndustryReport/">
-            <span class="article-main">
-              <span class="article-title-row">
-                <span class="article-title">商业航天产业链通识手册</span>
+          </a></li>
+          <li><a class="article" data-words="149000" href="https://jinhan261.github.io/CommercialSpaceIndustryReport/">
+            <div class="article-main">
+              <div class="article-title-row">
+                <h3 class="article-title">商业航天通识手册 · 从地面到轨道（产业与系统篇）</h3>
                 <span class="word-count">约 14.9 万字</span>
-              </span>
-              <span class="article-desc">从任务、轨道和系统工程，到产业经济与商业模式。</span>
-            </span>
+              </div>
+              <p class="article-desc">从任务、轨道和系统工程，到产业经济与商业模式。</p>
+            </div>
             <span class="arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="article" href="https://jinhan261.github.io/CommercialSpaceflightReport/">
-            <span class="article-main">
-              <span class="article-title-row">
-                <span class="article-title">商业航天产业链通识手册</span>
+          </a></li>
+          <li><a class="article" data-words="234000" href="https://jinhan261.github.io/CommercialSpaceflightReport/">
+            <div class="article-main">
+              <div class="article-title-row">
+                <h3 class="article-title">商业航天通识手册 · 从火箭方程到巨型星座（技术篇）</h3>
                 <span class="word-count">约 23.4 万字</span>
-              </span>
-              <span class="article-desc">从火箭方程、发动机和回收技术，到低轨巨型星座。</span>
-            </span>
+              </div>
+              <p class="article-desc">从火箭方程、发动机和回收技术，到低轨巨型星座。</p>
+            </div>
             <span class="arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="article" href="https://jinhan261.github.io/RobotGuideline/">
-            <span class="article-main">
-              <span class="article-title-row">
-                <span class="article-title">具身智能通识手册</span>
+          </a></li>
+          <li><a class="article" data-words="143000" href="https://jinhan261.github.io/RobotGuideline/">
+            <div class="article-main">
+              <div class="article-title-row">
+                <h3 class="article-title">具身智能通识手册</h3>
                 <span class="word-count">约 14.3 万字</span>
-              </span>
-              <span class="article-desc">从核心零部件、感知和控制，到模型、本体与应用。</span>
-            </span>
+              </div>
+              <p class="article-desc">从核心零部件、感知和控制，到模型、本体与应用。</p>
+            </div>
             <span class="arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
+          </a></li>
+        </ul>
       </section>
 
-      <section class="collection" id="investment">
+      <section class="collection" id="investment" aria-labelledby="h-investment">
         <div class="collection-head">
           <span class="collection-icon" aria-hidden="true">📈</span>
-          <h2>投资</h2>
+          <h2 id="h-investment">投资</h2>
           <span class="count">3 篇</span>
         </div>
-        <div class="articles">
-          <a class="article" href="https://jinhan261.github.io/FinReport101/">
-            <span class="article-main">
-              <span class="article-title-row">
-                <span class="article-title">手把手教你读招股书和财报</span>
+        <ul class="articles" role="list">
+          <li><a class="article" data-words="6900" href="https://jinhan261.github.io/FinReport101/">
+            <div class="article-main">
+              <div class="article-title-row">
+                <h3 class="article-title">手把手教你读招股书和财报</h3>
                 <span class="word-count">约 6,900 字</span>
-              </span>
-              <span class="article-desc">用 SpaceX 与 AMD 案例读懂三张表和关键财务口径。</span>
-            </span>
+              </div>
+              <p class="article-desc">用 SpaceX 与 AMD 案例读懂三张表和关键财务口径。</p>
+            </div>
             <span class="arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="article" href="https://jinhan261.github.io/Stock101/">
-            <span class="article-main">
-              <span class="article-title-row">
-                <span class="article-title">读懂美股完全中文指南</span>
+          </a></li>
+          <li><a class="article" data-words="44000" href="https://jinhan261.github.io/Stock101/">
+            <div class="article-main">
+              <div class="article-title-row">
+                <h3 class="article-title">读懂美股完全中文指南</h3>
                 <span class="word-count">约 4.4 万字</span>
-              </span>
-              <span class="article-desc">市场、估值、财报、技术、期权与风险管理的互动教程。</span>
-            </span>
+              </div>
+              <p class="article-desc">市场、估值、财报、技术、期权与风险管理的互动教程。</p>
+            </div>
             <span class="arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="article" href="https://jinhan261.github.io/USStockAtlas/">
-            <span class="article-main">
-              <span class="article-title-row">
-                <span class="article-title">美股投资全景图</span>
+          </a></li>
+          <li><a class="article" data-words="145000" href="https://jinhan261.github.io/USStockAtlas/">
+            <div class="article-main">
+              <div class="article-title-row">
+                <h3 class="article-title">美股投资全景图</h3>
                 <span class="word-count">约 14.5 万字</span>
-              </span>
-              <span class="article-desc">从股票基础和宏观环境，到公司研究与组合管理。</span>
-            </span>
+              </div>
+              <p class="article-desc">从股票基础和宏观环境，到公司研究与组合管理。</p>
+            </div>
             <span class="arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
+          </a></li>
+        </ul>
       </section>
 
-      <section class="collection" id="parenting">
+      <section class="collection" id="parenting" aria-labelledby="h-parenting">
         <div class="collection-head">
           <span class="collection-icon" aria-hidden="true">🧸</span>
-          <h2>育儿</h2>
+          <h2 id="h-parenting">育儿</h2>
           <span class="count">2 篇</span>
         </div>
-        <div class="articles">
-          <a class="article" href="https://jinhan261.github.io/EarlyMathReport/">
-            <span class="article-main">
-              <span class="article-title-row">
-                <span class="article-title">0–6 岁怎么给宝宝做数学启蒙</span>
+        <ul class="articles" role="list">
+          <li><a class="article" data-words="187000" href="https://jinhan261.github.io/EarlyMathReport/">
+            <div class="article-main">
+              <div class="article-title-row">
+                <h3 class="article-title">0–6 岁怎么给宝宝做数学启蒙</h3>
                 <span class="word-count">约 18.7 万字</span>
-              </span>
-              <span class="article-desc">在生活和游戏中培养数感、空间、规律与问题解决能力。</span>
-            </span>
+              </div>
+              <p class="article-desc">在生活和游戏中培养数感、空间、规律与问题解决能力。</p>
+            </div>
             <span class="arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="article" href="https://jinhan261.github.io/EuroAmParentingReport/">
-            <span class="article-main">
-              <span class="article-title-row">
-                <span class="article-title">2–6 岁的孩子到底该怎么养</span>
+          </a></li>
+          <li><a class="article" data-words="91000" href="https://jinhan261.github.io/EuroAmParentingReport/">
+            <div class="article-main">
+              <div class="article-title-row">
+                <h3 class="article-title">2–6 岁的孩子到底该怎么养</h3>
                 <span class="word-count">约 9.1 万字</span>
-              </span>
-              <span class="article-desc">从儿童发展、语言和游戏，到情绪、边界与家庭生活。</span>
-            </span>
+              </div>
+              <p class="article-desc">从儿童发展、语言和游戏，到情绪、边界与家庭生活。</p>
+            </div>
             <span class="arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
+          </a></li>
+        </ul>
       </section>
 
       <footer>
@@ -738,10 +869,25 @@
       const sections = ['products', 'humanities', 'technology', 'investment', 'parenting']
         .map((id) => document.getElementById(id));
 
+      const nav = document.querySelector('.side-nav');
+      let currentId = null;
+
+      const updateNavEdge = () => {
+        const overflow = nav.scrollWidth - nav.clientWidth;
+        nav.classList.toggle('is-scrollable', overflow > 4);
+        nav.classList.toggle('is-end', nav.scrollLeft >= overflow - 4);
+      };
+
       const setCurrent = (id) => {
+        if (id === currentId) return;
+        currentId = id;
         links.forEach((link) => {
           if (link.dataset.section === id) {
-            link.setAttribute('aria-current', 'true');
+            link.setAttribute('aria-current', 'location');
+            // 手机横向分类条：只滚动分类条本身，让当前分类保持可见
+            if (nav.scrollWidth > nav.clientWidth) {
+              nav.scrollLeft = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+            }
           } else {
             link.removeAttribute('aria-current');
           }
@@ -754,6 +900,10 @@
         sections.forEach((section) => {
           if (section.offsetTop <= marker) current = section.id;
         });
+        const doc = document.documentElement;
+        if (window.scrollY > 0 && window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
+          current = sections[sections.length - 1].id;
+        }
         setCurrent(current);
       };
 
@@ -764,6 +914,77 @@
       updateCurrent();
       window.addEventListener('scroll', updateCurrent, { passive: true });
       window.addEventListener('resize', updateCurrent);
+
+      updateNavEdge();
+      nav.addEventListener('scroll', updateNavEdge, { passive: true });
+      window.addEventListener('resize', updateNavEdge);
+    })();
+  </script>
+  <script id="hj-patch-js">
+    (() => {
+      const root = document.documentElement;
+
+      /* 篇数与字数：由每行的 data-words 汇总，新增文章时不用再手改多处 */
+      const sections = [...document.querySelectorAll('section.collection')];
+      const put = (el, text) => { if (el) el.textContent = text; };
+      let total = 0;
+      let words = 0;
+      sections.forEach((section) => {
+        const rows = [...section.querySelectorAll('.article')];
+        total += rows.length;
+        rows.forEach((row) => { words += Number(row.dataset.words) || 0; });
+        put(section.querySelector('.count'), rows.length + ' 篇');
+        put(document.querySelector('.side-nav a[data-section="' + section.id + '"] .nav-count'), rows.length);
+      });
+      if (total && words) {
+        put(document.querySelector('[data-hj-total="articles"]'), total);
+        put(document.querySelector('[data-hj-total="sections"]'), sections.length);
+        put(document.querySelector('[data-hj-total="words"]'), Math.round(words / 10000));
+      }
+
+      /* 主题：与各篇文章共用 localStorage 的 hj-theme；未选过时跟随系统 */
+      const KEY = 'hj-theme';
+      const button = document.getElementById('themeToggle');
+      const system = window.matchMedia('(prefers-color-scheme: dark)');
+      const stored = () => {
+        try {
+          const value = localStorage.getItem(KEY);
+          return value === 'dark' || value === 'light' ? value : null;
+        } catch (error) {
+          return null;
+        }
+      };
+      const apply = (theme) => {
+        root.dataset.theme = theme;
+        const dark = theme === 'dark';
+        if (button) {
+          button.setAttribute('aria-pressed', String(dark));
+          button.title = dark ? '切换到浅色' : '切换到深色';
+        }
+        document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+          meta.content = dark ? '#191919' : '#ffffff';
+        });
+      };
+
+      apply(stored() || root.dataset.theme || (system.matches ? 'dark' : 'light'));
+
+      if (button) {
+        button.hidden = false;
+        button.addEventListener('click', () => {
+          const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem(KEY, next); } catch (error) { /* 隐私模式下只在本页生效 */ }
+          apply(next);
+        });
+      }
+
+      const follow = () => { if (!stored()) apply(system.matches ? 'dark' : 'light'); };
+      if (system.addEventListener) system.addEventListener('change', follow);
+      window.addEventListener('storage', (event) => {
+        if (event.key === KEY) apply(stored() || (system.matches ? 'dark' : 'light'));
+      });
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted) apply(stored() || (system.matches ? 'dark' : 'light'));
+      });
     })();
   </script>
 </body>
